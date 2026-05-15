@@ -122,14 +122,14 @@
       </div>
       <!-- GRID -->
       <div
-        x-data="anggotaData()"
-        class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-      >
+  x-data="anggotaData()"
+  class="relative z-10 flex flex-wrap justify-center gap-8"
+>
         <template x-for="anggota in anggotas" :key="anggota.id" x>
           <!-- CARD -->
           <div
-            class="bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
-          >
+  class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+>
             <img
               :src="anggota.imgurl"
               alt=""
@@ -246,15 +246,15 @@
           mentors: [
             {
               id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/ghea.png',
+              nama: 'Ghea Ragil Aulia',
+              npm: '247006111003',
             },
             {
               id: 2,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/wafa.png',
+              nama: 'Wafa Faujiah',
+              npm: '247006111026',
             },
           ],
         };
@@ -264,94 +264,65 @@
           anggotas: [
             {
               id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
+              imgurl: 'assets/img/syahdan.png',
+              nama: 'M. Syahdan H. M.',
               npm: '257006111156',
             },
             {
               id: 2,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/ghantia.png',
+              nama: 'Ghantia Citra K.',
+              npm: '257006111068',
             },
             {
               id: 3,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/',
+              nama: 'Aulia Syakhira R. H.',
+              npm: '257006111021',
             },
             {
               id: 4,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/fajrin.png',
+              nama: 'Fajrin Nurmuhammad I.',
+              npm: '257006111191',
             },
             {
               id: 5,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/rafly.png',
+              nama: 'Moch Rafly A. R.',
+              npm: '257006111032',
             },
             {
               id: 6,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/nita.png',
+              nama: 'Nita Rismayani',
+              npm: '257006111185',
             },
             {
               id: 7,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              imgurl: 'assets/img/dycho.png',
+              nama: 'Dycho Rifky Gumelar',
+              npm: '257006111170',
             },
             {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              id: 8,
+              imgurl: 'assets/img/wahyu.png',
+              nama: 'Wahyu Aldhy Rachmansyah',
+              npm: '257006111175',
             },
             {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              id: 9,
+              imgurl: 'assets/img/reza.png',
+              nama: 'Reza Dzulhilmi Yasri',
+              npm: '257006111098',
             },
             {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
+              id: 10,
+              imgurl: 'assets/img/rifarel.png   ',
+              nama: 'Rifarel',
+              npm: '257006111052',
             },
-            {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
-            },
-            {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
-            },
-            {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
-            },
-            {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
-            },
-            {
-              id: 1,
-              imgurl: 'f.jpg',
-              nama: 'Syahdan',
-              npm: '257006111156',
-            },
+            
           ],
         };
       }
