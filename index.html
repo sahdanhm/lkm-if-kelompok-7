@@ -118,7 +118,7 @@
       </div>
     </div>
   </section>
-  <section id="anggota" class="relative min-h-screen overflow-hidden bg-[#dddddd] px-[5%] py-20">
+  <section id="anggota" class="relative min-h-screen overflow-hidden px-[5%] py-20">
     <!-- MENTOR -->
     <div class="text-center mb-14">
       <h2 class="text-4xl md:text-5xl font-black text-black">Mentor</h2>
@@ -129,7 +129,7 @@
     <div x-data="mentorData()" class="relative z-10 flex flex-wrap justify-center gap-8">
       <template x-for="mentor in mentors" :key="mentor.id">
         <div
-          class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          class="w-full sm:w-[300px] bg-white border border-neutral-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
           <img :src="mentor.imgurl" alt="" class="w-[140px] h-[140px] rounded-full object-cover mb-4" />
 
           <h3 class="text-[20px] font-bold text-black mb-2" x-text="mentor.nama"></h3>
@@ -151,7 +151,7 @@
       <template x-for="anggota in anggotas" :key="anggota.id" x>
         <!-- CARD -->
         <div
-          class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          class="w-full sm:w-[300px] bg-white border border-neutral-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
           <img :src="anggota.imgurl" alt="" class="w-[140px] h-[140px] rounded-full object-cover mb-4" />
 
           <h3 class="text-[20px] font-bold text-black mb-2" x-text="anggota.nama"></h3>
@@ -294,7 +294,7 @@
              text-[18vw] md:text-[14vw]
              whitespace-nowrap
              tracking-[-0.05em]
-             text-white/20
+             text-white/50
              leading-[0.8]"
     >
       Kelompok 7
