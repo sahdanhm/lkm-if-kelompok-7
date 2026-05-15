@@ -31,8 +31,16 @@
 
 <body>
   <!-- NAVBAR -->
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+  <nav
+  x-data="{ scrolled: false }"
+  @scroll.window="scrolled = window.pageYOffset > 20"
+  :class="
+    scrolled
+    ? 'bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm'
+    : 'bg-transparent border-transparent'
+  "
+  class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+>
     <div class="max-w-7xl mx-auto px-[5%] h-16 flex items-center justify-between">
       <!-- LOGO -->
       <a href="#" class="text-2xl font-black text-black tracking-tight">
@@ -42,7 +50,7 @@
       <!-- MENU -->
       <div class="hidden md:flex items-center gap-8">
         <a href="#anggota" class="text-gray-700 hover:text-black font-medium transition">
-          Anggota
+          Mentor & Anggota
         </a>
 
         <a href="#materi" class="text-gray-700 hover:text-black font-medium transition">
