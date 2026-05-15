@@ -10,508 +10,448 @@
   <!-- Tailwind -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Alpine JS -->
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
-    ></script>
-    <style>
-      .color-secondary {
-        color: #9e9e9e;
-        background-color: #9e9e9e;
-      }
-      .color-card {
-        background-color: #9a9a9a;
-      }
-    </style>
-  </head>
+  <!-- Alpine JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    .color-secondary {
+      color: #9e9e9e;
+      background-color: #9e9e9e;
+    }
+
+    .color-card {
+      background-color: #9a9a9a;
+    }
+  </style>
+</head>
 
 
 <!-- Style.css -->
-  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css" />
 </head>
-<body >
+
+<body>
   <!-- NAVBAR -->
   <!-- NAVBAR -->
-<nav
-  class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200"
->
-  <div
-    class="max-w-7xl mx-auto px-[5%] h-16 flex items-center justify-between"
-  >
-    <!-- LOGO -->
-    <a
-      href="#"
-      class="text-2xl font-black text-black tracking-tight"
-    >
-      Kelompok 7
-    </a>
-
-    <!-- MENU -->
-    <div class="hidden md:flex items-center gap-8">
-      <a
-        href="#anggota"
-        class="text-gray-700 hover:text-black font-medium transition"
-      >
-        Anggota
-      </a>
-
-      <a
-        href="#materi"
-        class="text-gray-700 hover:text-black font-medium transition"
-      >
-        Materi
-      </a>
-    </div>
-
-    <!-- BUTTON MOBILE -->
-    <button
-      id="menu-btn"
-      class="md:hidden flex flex-col gap-1"
-    >
-      <span class="w-6 h-[2px] bg-black"></span>
-      <span class="w-6 h-[2px] bg-black"></span>
-      <span class="w-6 h-[2px] bg-black"></span>
-    </button>
-  </div>
-
-  <!-- MOBILE MENU -->
-  <div
-    id="mobile-menu"
-    class="hidden md:hidden px-[5%] pb-5"
-  >
-    <div class="flex flex-col gap-4">
-      <a
-        href="#anggota"
-        class="text-gray-700 hover:text-black font-medium"
-      >
-        Anggota
-      </a>
-
-      <a
-        href="#materi"
-        class="text-gray-700 hover:text-black font-medium"
-      >
-        Materi
-      </a>
-    </div>
-  </div>
-</nav>
-
-    <!-- HERO -->
-    <section class="hero bg-neutral-100">
-      <div class="min-h-screen flex items-center px-[5%] py-20">
-  <div
-    class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center"
-  >
-    <!-- TEXT -->
-    <div>
-      <h1
-        class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-black mb-6"
-      >
+  <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-[5%] h-16 flex items-center justify-between">
+      <!-- LOGO -->
+      <a href="#" class="text-2xl font-black text-black tracking-tight">
         Kelompok 7
-      </h1>
+      </a>
 
-      <p
-        class="text-[16px] md:text-[18px] text-[#666666] leading-relaxed mb-8 max-w-[600px]"
-      >
-        Ngoding bareng, belajar bareng, berkembang bareng. Kelompok 7 hadir dengan semangat kolaborasi dan kreativitas tanpa batas.
-      </p>
-
-      <div class="flex flex-wrap gap-4">
-        <!-- BUTTON 1 -->
-        <a
-          href="#anggota"
-          class="px-6 py-3 bg-black text-white rounded-xl font-semibold hover:bg-[#333333] transition-all duration-300 flex items-center gap-2"
-        >
-          Get Started
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+      <!-- MENU -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#anggota" class="text-gray-700 hover:text-black font-medium transition">
+          Anggota
         </a>
 
+        <a href="#materi" class="text-gray-700 hover:text-black font-medium transition">
+          Materi
+        </a>
       </div>
+
+      <!-- BUTTON MOBILE -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1">
+        <span class="w-6 h-[2px] bg-black"></span>
+        <span class="w-6 h-[2px] bg-black"></span>
+        <span class="w-6 h-[2px] bg-black"></span>
+      </button>
     </div>
 
-    <!-- IMAGE -->
-    <div class="flex justify-center">
-      <img
-        src="assets/img/kelompok.jpeg"
-        alt="Hero Image"
-        class="w-full max-w-[450px] object-contain rounded-2xl"
-      />
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="hidden md:hidden px-[5%] pb-5">
+      <div class="flex flex-col gap-4">
+        <a href="#anggota" class="text-gray-700 hover:text-black font-medium">
+          Anggota
+        </a>
+
+        <a href="#materi" class="text-gray-700 hover:text-black font-medium">
+          Materi
+        </a>
+      </div>
     </div>
-  </div>
-</div>
-    </section>
-    <section
-    id="anggota"
-      class="relative min-h-screen overflow-hidden bg-[#dddddd] px-[5%] py-20"
-    >
-      <!-- MENTOR -->
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero bg-neutral-100">
+    <div class="min-h-screen flex items-center px-[5%] py-20">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+        <!-- TEXT -->
+        <div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-black mb-6">
+            Kelompok 7
+          </h1>
+
+          <p class="text-[16px] md:text-[18px] text-[#666666] leading-relaxed mb-8 max-w-[600px]">
+            Ngoding bareng, belajar bareng, berkembang bareng. Kelompok 7 hadir dengan semangat kolaborasi dan
+            kreativitas tanpa batas.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <!-- BUTTON 1 -->
+            <a href="#anggota"
+              class="px-6 py-3 bg-black text-white rounded-xl font-semibold hover:bg-[#333333] transition-all duration-300 flex items-center gap-2">
+              We are here
+
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- IMAGE -->
+        <div class="flex justify-center">
+          <img src="assets/img/kelompok.jpeg" alt="Hero Image"
+            class="w-full max-w-[450px] object-contain rounded-2xl" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="anggota" class="relative min-h-screen overflow-hidden bg-[#dddddd] px-[5%] py-20">
+    <!-- MENTOR -->
+    <div class="text-center mb-14">
+      <h2 class="text-4xl md:text-5xl font-black text-black">Mentor</h2>
+
+      <div class="w-24 h-1 bg-black mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div x-data="mentorData()" class="relative z-10 flex flex-wrap justify-center gap-8">
+      <template x-for="mentor in mentors" :key="mentor.id">
+        <div
+          class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <img :src="mentor.imgurl" alt="" class="w-[140px] h-[140px] rounded-full object-cover mb-4" />
+
+          <h3 class="text-[20px] font-bold text-black mb-2" x-text="mentor.nama"></h3>
+
+          <p class="text-[16px] font-semibold text-[#777777]" x-text="mentor.npm"></p>
+        </div>
+      </template>
+    </div>
+
+    <br /><br /><br /><br /><br />
+
+    <div class="text-center mb-14">
+      <h2 class="text-4xl md:text-5xl font-black text-black">Anggota</h2>
+
+      <div class="w-24 h-1 bg-black mx-auto mt-4 rounded-full"></div>
+    </div>
+    <!-- GRID -->
+    <div x-data="anggotaData()" class="relative z-10 flex flex-wrap justify-center gap-8">
+      <template x-for="anggota in anggotas" :key="anggota.id" x>
+        <!-- CARD -->
+        <div
+          class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+          <img :src="anggota.imgurl" alt="" class="w-[140px] h-[140px] rounded-full object-cover mb-4" />
+
+          <h3 class="text-[20px] font-bold text-black mb-2" x-text="anggota.nama"></h3>
+
+          <p class="text-[16px] font-semibold text-[#777777]" x-text="anggota.npm"></p>
+        </div>
+      </template>
+    </div>
+  </section>
+  <!-- MATERI -->
+  <section id="materi" class="bg-neutral-100 py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-[5%]">
+
+      <!-- HEADER -->
       <div class="text-center mb-14">
-        <h2 class="text-4xl md:text-5xl font-black text-black">Mentor</h2>
+        <h2 class="text-4xl md:text-5xl font-black text-black">
+          Materi
+        </h2>
 
         <div class="w-24 h-1 bg-black mx-auto mt-4 rounded-full"></div>
       </div>
 
-      <div
-        x-data="mentorData()"
-        class="relative z-10 flex flex-wrap justify-center gap-8"
-      >
-        <template x-for="mentor in mentors" :key="mentor.id">
-          <div
-            class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
-          >
-            <img
-              :src="mentor.imgurl"
-              alt=""
-              class="w-[140px] h-[140px] rounded-full object-cover mb-4"
-            />
+      <!-- CAROUSEL -->
+      <div x-data="carousel()" class="relative">
 
-            <h3
-              class="text-[20px] font-bold text-black mb-2"
-              x-text="mentor.nama"
-            ></h3>
-
-            <p
-              class="text-[16px] font-semibold text-[#777777]"
-              x-text="mentor.npm"
-            ></p>
-          </div>
-        </template>
-      </div>
-
-      <br /><br /><br /><br /><br />
-
-      <div class="text-center mb-14">
-        <h2 class="text-4xl md:text-5xl font-black text-black">Anggota</h2>
-
-        <div class="w-24 h-1 bg-black mx-auto mt-4 rounded-full"></div>
-      </div>
-      <!-- GRID -->
-      <div
-  x-data="anggotaData()"
-  class="relative z-10 flex flex-wrap justify-center gap-8"
->
-        <template x-for="anggota in anggotas" :key="anggota.id" x>
-          <!-- CARD -->
-          <div
-  class="w-full sm:w-[300px] bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
->
-            <img
-              :src="anggota.imgurl"
-              alt=""
-              class="w-[140px] h-[140px] rounded-full object-cover mb-4"
-            />
-
-            <h3
-              class="text-[20px] font-bold text-black mb-2"
-              x-text="anggota.nama"
-            ></h3>
-
-            <p
-              class="text-[16px] font-semibold text-[#777777]"
-              x-text="anggota.npm"
-            ></p>
-          </div>
-        </template>
-      </div>
-    </section>
-    <section id="materi">
-      <div x-data="carousel()" class="relative py-10 overflow-hidden">
         <!-- BUTTON LEFT -->
-        <button
-          @click="prev"
-          class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-white shadow-lg active:scale-95 color-secondary"
-        >
-          <svg
-            class="w-6 h-6 text-gray-800 text-white"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="m15 19-7-7 7-7"
-            />
+        <button @click="prev" class="hidden md:flex absolute left-[-20px] top-1/2 -translate-y-1/2 z-20
+               w-12 h-12 items-center justify-center rounded-full
+               bg-white shadow-lg active:scale-95 transition">
+          <svg class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" />
           </svg>
         </button>
 
         <!-- BUTTON RIGHT -->
-        <button
-          @click="next"
-          class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-white shadow-lg active:scale-95 color-secondary"
-        >
-          <svg
-            class="w-6 h-6 text-gray-800 text-white"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="m9 5 7 7-7 7"
-            />
+        <button @click="next" class="hidden md:flex absolute right-[-20px] top-1/2 -translate-y-1/2 z-20
+               w-12 h-12 items-center justify-center rounded-full
+               bg-white shadow-lg active:scale-95 transition">
+          <svg class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" />
           </svg>
         </button>
-        <div class="text-center mb-14">
-          <h2 class="text-4xl md:text-5xl font-black text-black">Materi</h2>
 
-          <div class="w-24 h-1 bg-black mx-auto mt-4 rounded-full"></div>
-        </div>
         <!-- MOBILE -->
-        <div class="flex flex-col gap-5 px-5 md:hidden">
+        <div class="flex flex-col gap-5 md:hidden">
           <template x-for="card in cards" :key="card.id">
-            <div class="bg-white p-6 rounded-xl shadow">
-              <h2 class="text-2xl font-bold mb-3" x-text="card.title"></h2>
 
-              <p x-text="card.description"></p>
+            <div class="bg-white rounded-3xl p-6 shadow-md">
+
+              <h3 class="font-bold text-xl leading-tight
+                     whitespace-nowrap overflow-hidden text-ellipsis"
+                :class="card.title.length > 25 ? 'text-lg' : 'text-2xl'" x-text="card.title"></h3>
+
+              <p class="mt-4 text-gray-700 leading-relaxed">
+                <span x-text="card.description"></span>
+              </p>
+
             </div>
+
           </template>
         </div>
 
-        <!-- DESKTOP/TABLET -->
-        <div class="hidden md:block">
-          <div
-            class="flex items-start gap-5 px-5 transition-all duration-500 ease-in-out"
-            :style="`transform: translateX(-${current * slideWidth}%)`"
-          >
-            <template x-for="card in cards" :key="card.id" x>
-              <div
-                x-data="{expanded: false}"
-                @click="expanded = !expanded"
-                class="lg:w-[30%] md:w-[50%] self-start flex-shrink-0 p-6 rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1 color-card"
-              >
-                <h2 class="text-2xl font-bold mb-3" x-text="card.title"></h2>
+        <!-- DESKTOP -->
+        <div class="hidden md:block overflow-hidden relative">
 
-                <p
-                  x-text="expanded
-        ? card.description
-        : card.description.slice(0, 500) + 'click to read more...'"
-                ></p>
+          <!-- FADE LEFT -->
+          <div class="absolute left-0 top-0 z-10
+           w-24 h-full
+           bg-gradient-to-r
+           from-neutral-100 to-transparent
+           pointer-events-none"></div>
+
+          <!-- FADE RIGHT -->
+          <div class="absolute right-0 top-0 z-10
+           w-24 h-full
+           bg-gradient-to-l
+           from-neutral-100 to-transparent
+           pointer-events-none"></div>
+
+          <!-- SLIDER -->
+          <div class="flex items-start gap-6 transition-transform duration-500 ease-in-out"
+            :style="`transform: translateX(-${current * slideWidth}%)`">
+
+            <template x-for="card in cards" :key="card.id">
+
+              <!-- CARD -->
+              <div x-data="{ expanded: false }" @click="expanded = !expanded" class="relative self-start lg:w-[31%] md:w-[48%]
+                     flex-shrink-0 rounded-3xl bg-white
+                     p-7 shadow-md cursor-pointer
+                     hover:-translate-y-1 hover:shadow-xl
+                     transition-all duration-300 overflow-hidden">
+
+                <!-- TITLE -->
+                <h3 class="font-bold leading-tight mb-4 text-xl" x-text="card.title"></h3>
+
+                <!-- DESCRIPTION -->
+                <p class="text-gray-700 leading-relaxed" x-text="
+                  expanded
+                  ? card.description
+                  : card.description.slice(0, 450)
+                "></p>
+
+                <!-- OVERLAY -->
+                <div x-show="!expanded" class="absolute bottom-0 left-0 w-full h-28
+                       flex items-end justify-center pb-5
+                       bg-gradient-to-t
+                       from-white via-white/90 to-transparent">
+                  <span class="text-sm font-semibold text-gray-700">
+                    Baca Selengkapnya
+                  </span>
+                </div>
+
               </div>
+
             </template>
+
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <script>
-  const menuBtn = document.getElementById("menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
 
-  menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
-  });
-</script>
-    <script>
-      function mentorData() {
-        return {
-          mentors: [
-            {
-              id: 1,
-              imgurl: 'assets/img/ghea.png',
-              nama: 'Ghea Ragil Aulia',
-              npm: '247006111003',
-            },
-            {
-              id: 2,
-              imgurl: 'assets/img/wafa.png',
-              nama: 'Wafa Faujiah',
-              npm: '247006111026',
-            },
-          ],
-        };
-      }
-      function anggotaData() {
-        return {
-          anggotas: [
-            {
-              id: 1,
-              imgurl: 'assets/img/syahdan.png',
-              nama: 'M. Syahdan H. M.',
-              npm: '257006111156',
-            },
-            {
-              id: 2,
-              imgurl: 'assets/img/ghantia.png',
-              nama: 'Ghantia Citra K.',
-              npm: '257006111068',
-            },
-            {
-              id: 3,
-              imgurl: 'assets/img/',
-              nama: 'Aulia Syakhira R. H.',
-              npm: '257006111021',
-            },
-            {
-              id: 4,
-              imgurl: 'assets/img/fajrin.png',
-              nama: 'Fajrin Nurmuhammad I.',
-              npm: '257006111191',
-            },
-            {
-              id: 5,
-              imgurl: 'assets/img/rafly.png',
-              nama: 'Moch Rafly A. R.',
-              npm: '257006111032',
-            },
-            {
-              id: 6,
-              imgurl: 'assets/img/nita.png',
-              nama: 'Nita Rismayani',
-              npm: '257006111185',
-            },
-            {
-              id: 7,
-              imgurl: 'assets/img/dycho.png',
-              nama: 'Dycho Rifky Gumelar',
-              npm: '257006111170',
-            },
-            {
-              id: 8,
-              imgurl: 'assets/img/wahyu.png',
-              nama: 'Wahyu Aldhy Rachmansyah',
-              npm: '257006111175',
-            },
-            {
-              id: 9,
-              imgurl: 'assets/img/reza.png',
-              nama: 'Reza Dzulhilmi Yasri',
-              npm: '257006111098',
-            },
-            {
-              id: 10,
-              imgurl: 'assets/img/rifarel.png   ',
-              nama: 'Rifarel',
-              npm: '257006111052',
-            },
-            
-          ],
-        };
-      }
-
-      function carousel() {
-        return {
-          current: 0,
-
-          slideWidth: 33.33,
-
-          cards: [
-            {
-              id: 1,
-              title: 'Manajemen Aksi',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. pertama',
-            },
-            {
-              id: 2,
-              title: 'Keamanan Siber',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. kedua',
-            },
-            {
-              id: 3,
-              title: 'Machine Learning',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. ketiga',
-            },
-            {
-              id: 4,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-            {
-              id: 5,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-            {
-              id: 6,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-            {
-              id: 7,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-            {
-              id: 8,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-            {
-              id: 4,
-              title: 'Cloud Computing',
-              description:
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
-            },
-          ],
-
-          next() {
-            const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
-
-            if (this.current >= this.cards.length - visibleCards) {
-              this.current = 0;
-            } else {
-              this.current++;
-            }
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
+  <script>
+    function mentorData() {
+      return {
+        mentors: [
+          {
+            id: 1,
+            imgurl: 'assets/img/ghea.png',
+            nama: 'Ghea Ragil Aulia',
+            npm: '247006111003',
+          },
+          {
+            id: 2,
+            imgurl: 'assets/img/wafa.png',
+            nama: 'Wafa Faujiah',
+            npm: '247006111026',
+          },
+        ],
+      };
+    }
+    function anggotaData() {
+      return {
+        anggotas: [
+          {
+            id: 1,
+            imgurl: 'assets/img/syahdan.png',
+            nama: 'M. Syahdan H. M.',
+            npm: '257006111156',
+          },
+          {
+            id: 2,
+            imgurl: 'assets/img/ghantia.png',
+            nama: 'Ghantia Citra K.',
+            npm: '257006111068',
+          },
+          {
+            id: 3,
+            imgurl: 'assets/img/aulia.jpeg',
+            nama: 'Aulia Syakhira R. H.',
+            npm: '257006111021',
+          },
+          {
+            id: 4,
+            imgurl: 'assets/img/fajrin.png',
+            nama: 'Fajrin Nurmuhammad I.',
+            npm: '257006111191',
+          },
+          {
+            id: 5,
+            imgurl: 'assets/img/rafly.png',
+            nama: 'Moch Rafly A. R.',
+            npm: '257006111032',
+          },
+          {
+            id: 6,
+            imgurl: 'assets/img/nita.png',
+            nama: 'Nita Rismayani',
+            npm: '257006111185',
+          },
+          {
+            id: 7,
+            imgurl: 'assets/img/dycho.png',
+            nama: 'Dycho Rifky Gumelar',
+            npm: '257006111170',
+          },
+          {
+            id: 8,
+            imgurl: 'assets/img/wahyu.png',
+            nama: 'Wahyu Aldhy Rachmansyah',
+            npm: '257006111175',
+          },
+          {
+            id: 9,
+            imgurl: 'assets/img/reza.png',
+            nama: 'Reza Dzulhilmi Yasri',
+            npm: '257006111098',
+          },
+          {
+            id: 10,
+            imgurl: 'assets/img/rifarel.png   ',
+            nama: 'Rifarel',
+            npm: '257006111052',
           },
 
-          prev() {
-            const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
+        ],
+      };
+    }
 
-            if (this.current <= 0) {
-              this.current = this.cards.length - visibleCards;
-            } else {
-              this.current--;
-            }
+    function carousel() {
+      return {
+        current: 0,
+
+        slideWidth: 33.33,
+
+        cards: [
+          {
+            id: 1,
+            title: 'Analisis dan Pengembangan Masyarakat',
+            description:
+              'Analisis dan pengembangan masyarakat adalah proses mempelajari kondisi sosial masyarakat untuk mengetahui masalah, kebutuhan, serta potensi yang dimiliki masyarakat, kemudian menyusun upaya atau program untuk meningkatkan kualitas hidup mereka. Analisis masyarakat dilakukan melalui pengamatan, wawancara, survei, atau diskusi agar diperoleh informasi yang jelas mengenai keadaan masyarakat. Setelah masalah dan potensi ditemukan, dilakukan pengembangan masyarakat melalui kegiatan pemberdayaan, pelatihan, penyuluhan, atau program sosial lainnya. Tujuan utama dari pengembangan masyarakat adalah menciptakan masyarakat yang lebih mandiri, sejahtera, aktif, dan mampu menyelesaikan masalahnya sendiri secara bersama-sama.  ',
           },
-
-          chageView() {
-            if (isOpen) {
-            }
+          {
+            id: 2,
+            title: 'Dinamika Sosial dan Politik',
+            description:
+              'Dinamika sosial dan politik adalah perubahan yang terjadi dalam kehidupan masyarakat dan pemerintahan akibat interaksi sosial, perkembangan zaman, teknologi, ekonomi, budaya, maupun kebijakan politik. Dinamika sosial berkaitan dengan perubahan perilaku, pola pikir, dan hubungan antaranggota masyarakat, sedangkan dinamika politik berkaitan dengan kekuasaan, pemerintahan, kebijakan, dan partisipasi masyarakat dalam kehidupan bernegara. Perubahan ini dapat membawa dampak positif seperti kemajuan teknologi, meningkatnya demokrasi, dan keterbukaan informasi, tetapi juga dapat menimbulkan dampak negatif seperti konflik sosial, perpecahan, dan penyebaran informasi palsu. Oleh karena itu, masyarakat perlu mampu menyesuaikan diri dengan perubahan yang terjadi agar tercipta kehidupan yang stabil dan harmonis.',
           },
-        };
-      }
-    </script>
+          {
+            id: 3,
+            title: 'Manajemen Aksi',
+            description:
+              'Manajemen aksi adalah proses mengatur dan mengelola suatu tindakan atau kegiatan mulai dari tahap perencanaan hingga evaluasi agar tujuan yang diinginkan dapat tercapai dengan baik. Dalam manajemen aksi terdapat beberapa tahapan penting, yaitu perencanaan, pengorganisasian, pelaksanaan, pengawasan, dan evaluasi. Perencanaan dilakukan untuk menentukan tujuan dan strategi kegiatan, pengorganisasian dilakukan dengan membagi tugas kepada anggota, pelaksanaan dilakukan sesuai rencana, sedangkan evaluasi dilakukan untuk mengetahui keberhasilan dan kekurangan kegiatan. Manajemen aksi sangat penting dalam organisasi, kepanitiaan, maupun kegiatan sosial karena dapat membantu menciptakan koordinasi yang baik, meningkatkan efektivitas kerja, serta mengurangi kesalahan dalam pelaksanaan kegiatan.',
+          },
+          {
+            id: 4,
+            title: 'Otoritas Informasi',
+            description:
+              'Otoritas informasi adalah tingkat kepercayaan dan kewenangan suatu sumber dalam memberikan informasi yang benar, akurat, dan dapat dipertanggungjawabkan. Informasi yang memiliki otoritas biasanya berasal dari sumber resmi, ahli di bidang tertentu, lembaga pendidikan, jurnal ilmiah, atau media terpercaya. Otoritas informasi sangat penting di era digital karena banyak informasi yang beredar belum tentu benar atau valid. Dengan memahami otoritas informasi, seseorang dapat membedakan antara fakta dan hoaks sehingga tidak mudah terpengaruh oleh informasi yang salah. Informasi yang valid juga sangat penting dalam pengambilan keputusan, pendidikan, penelitian, maupun kehidupan sehari-hari.',
+          },
+          {
+            id: 5,
+            title: 'Retorika',
+            description:
+              'Retorika adalah seni berbicara dan menyampaikan gagasan secara efektif untuk memengaruhi, meyakinkan, atau menarik perhatian orang lain. Retorika tidak hanya berkaitan dengan cara berbicara, tetapi juga bagaimana seseorang menggunakan bahasa, intonasi, ekspresi, dan logika agar pesan yang disampaikan mudah dipahami dan diterima oleh audiens. Dalam retorika terdapat unsur penting seperti ethos (kepercayaan terhadap pembicara), pathos (kemampuan membangun emosi audiens), dan logos (penggunaan logika dan fakta). Retorika banyak digunakan dalam pidato, presentasi, debat, kampanye, maupun komunikasi organisasi. Kemampuan retorika yang baik dapat meningkatkan kepercayaan diri, kemampuan komunikasi, dan pengaruh seseorang terhadap orang lain.',
+          },
+          {
+            id: 6,
+            title: 'Analisa Organisasi',
+            description:
+              'Analisa organisasi adalah proses mempelajari struktur, sistem kerja, komunikasi, budaya, dan kinerja suatu organisasi untuk mengetahui kondisi organisasi secara menyeluruh. Analisis ini bertujuan menemukan kekuatan, kelemahan, hambatan, dan peluang yang dimiliki organisasi sehingga dapat dilakukan perbaikan dan pengembangan. Dalam analisa organisasi, aspek yang biasanya diperhatikan meliputi pembagian tugas, kepemimpinan, hubungan antaranggota, efektivitas kerja, serta pencapaian tujuan organisasi. Analisa organisasi penting dilakukan agar organisasi dapat berjalan lebih efektif, terstruktur, dan mampu menghadapi berbagai tantangan. Hasil analisis juga dapat menjadi dasar dalam pengambilan keputusan dan penyusunan strategi organisasi.',
+          },
+          {
+            id: 7,
+            title: 'Pengembangan dan Pembangunan Organisasi',
+            description:
+              'Pengembangan dan pembangunan organisasi adalah upaya meningkatkan kualitas dan kemampuan organisasi agar menjadi lebih baik, efektif, dan profesional dalam mencapai tujuan. Pengembangan organisasi dapat dilakukan melalui peningkatan kualitas sumber daya manusia, pelatihan anggota, perbaikan sistem kerja, penguatan kepemimpinan, serta pembentukan budaya organisasi yang positif. Proses ini bertujuan agar organisasi mampu menyesuaikan diri dengan perubahan lingkungan, meningkatkan produktivitas, dan memperkuat kerja sama antaranggota. Organisasi yang berkembang dengan baik akan memiliki struktur yang jelas, komunikasi yang baik, serta anggota yang aktif dan bertanggung jawab terhadap tugasnya.',
+          },
+          {
+            id: 8,
+            title: 'Kekeluargaan',
+            description:
+              'Kekeluargaan adalah hubungan yang dibangun atas dasar rasa persaudaraan, kebersamaan, saling menghormati, dan saling membantu antaranggota dalam suatu kelompok atau organisasi. Sikap kekeluargaan menciptakan hubungan yang harmonis dan mempererat rasa solidaritas di antara anggota. Dalam kehidupan organisasi, nilai kekeluargaan sangat penting karena dapat meningkatkan kerja sama, mengurangi konflik, dan menciptakan suasana yang nyaman serta saling mendukung. Nilai-nilai yang terkandung dalam kekeluargaan meliputi gotong royong, toleransi, empati, kepedulian, dan rasa memiliki terhadap kelompok. Dengan adanya sikap kekeluargaan, hubungan antaranggota menjadi lebih erat dan tujuan bersama lebih mudah dicapai.',
+          },
+        ],
 
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
-    <script src="main.js"></script>
-  </body>
+        next() {
+          const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
+
+          if (this.current >= this.cards.length - visibleCards) {
+            this.current = 0;
+          } else {
+            this.current++;
+          }
+        },
+
+        prev() {
+          const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
+
+          if (this.current <= 0) {
+            this.current = this.cards.length - visibleCards;
+          } else {
+            this.current--;
+          }
+        },
+
+        chageView() {
+          if (isOpen) {
+          }
+        },
+      };
+    }
+  </script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="main.js"></script>
+</body>
+
 </html>
