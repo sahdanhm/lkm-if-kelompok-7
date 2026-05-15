@@ -17,6 +17,15 @@
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
     ></script>
+    <style>
+      .color-secondary {
+        color: #9e9e9e;
+        background-color: #9e9e9e;
+      }
+      .color-card{
+        background-color: #9A9A9A;
+      }
+    </style>
   </head>
 
   <body>
@@ -97,14 +106,223 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div class="h-screen bg-neutral-400">this is hero</div>
+      <div class="bg-neutral-400 grid lg:grid-cols-2 h-full sm:h-screen">
+        <div class="bg-red-100"></div>
+      </div>
     </section>
     <section class="anggota">
-      <div class="h-screen bg-blue-100">this is anggota</div>
+      <div class="h-screen bg-blue-100">
+        <!-- <section class="max-w-7xl mx-auto px-5 py-12">
+          <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-slate-800">Card Gallery</h2>
+
+            <p class="text-slate-500 mt-2">
+              Contoh simple gallery menggunakan Tailwind CSS
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              <img
+                src="https://picsum.photos/600/400?1"
+                alt="Gallery Image"
+                class="w-full h-52 object-cover"
+              />
+
+              <div class="p-5">
+                <h3 class="text-xl font-semibold text-slate-800 mb-2">
+                  Mountain View
+                </h3>
+
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Pemandangan pegunungan dengan suasana tenang dan udara segar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section> -->
+      </div>
     </section>
-    <section class="materi">
-        <div class="h-screen bg-red-100">this is materi</div>
+    <section id="materi">
+      <div x-data="carousel()" class="relative py-10 overflow-hidden">
+        <!-- BUTTON LEFT -->
+        <button
+          @click="prev"
+          class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-white shadow-lg active:scale-95 color-secondary"
+        >
+          <svg
+            class="w-6 h-6 text-gray-800 text-white"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="m15 19-7-7 7-7"
+            />
+          </svg>
+        </button>
+
+        <!-- BUTTON RIGHT -->
+        <button
+          @click="next"
+          class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-white shadow-lg active:scale-95 color-secondary"
+        >
+          <svg
+            class="w-6 h-6 text-gray-800 text-white"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="m9 5 7 7-7 7"
+            />
+          </svg>
+        </button>
+
+        <!-- MOBILE -->
+        <div class="flex flex-col gap-5 px-5 md:hidden">
+          <template x-for="card in cards" :key="card.id">
+            <div class="bg-white p-6 rounded-xl shadow">
+              <h2 class="text-2xl font-bold mb-3" x-text="card.title"></h2>
+
+              <p x-text="card.description"></p>
+            </div>
+          </template>
+        </div>
+
+        <!-- DESKTOP/TABLET -->
+        <div class="hidden md:block">
+          <div
+            class="flex items-start gap-5 px-5 transition-all duration-500 ease-in-out"
+            :style="`transform: translateX(-${current * slideWidth}%)`"
+          >
+            <template x-for="card in cards" :key="card.id" x>
+              <div
+                x-data="{expanded: false}"
+                @click="expanded = !expanded"
+                class="lg:w-[30%] md:w-[50%] self-start flex-shrink-0 p-6 rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1 color-card"
+              >
+                <h2 class="text-2xl font-bold mb-3" x-text="card.title"></h2>
+
+                <p
+                  x-text="expanded
+        ? card.description
+        : card.description.slice(0, 500) + 'click to read more...'"
+                ></p>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <script>
+      function carousel() {
+        return {
+          current: 0,
+
+          slideWidth: 33.33,
+
+          cards: [
+            {
+              id: 1,
+              title: 'Manajemen Aksi',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. pertama',
+            },
+            {
+              id: 2,
+              title: 'Keamanan Siber',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. kedua',
+            },
+            {
+              id: 3,
+              title: 'Machine Learning',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. ketiga',
+            },
+            {
+              id: 4,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+            {
+              id: 5,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+            {
+              id: 6,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+            {
+              id: 7,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+            {
+              id: 8,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+            {
+              id: 4,
+              title: 'Cloud Computing',
+              description:
+                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris suscipit, tellus sit amet lacinia dictum, ex sem rutrum libero, vitae tincidunt ligula quam in ligula. Etiam blandit nunc et leo fermentum varius. Phasellus ut purus porta, sodales massa tincidunt, gravida mi. Donec id mollis enim. Praesent sodales neque quis erat pellentesque lacinia. Vestibulum aliquam velit tristique tortor vestibulum dictum. Nam sed feugiat dolor, fringilla malesuada felis. Nunc eget blandit enim.In ante massa, vestibulum quis turpis molestie, ornare elementum sapien. Proin eleifend semper nunc, sit amet faucibus quam imperdiet id. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Phasellus posuere nulla leo, eget pulvinar elit pharetra eu. Nulla facilisi. Nullam nulla erat, ornare interdum commodo vel, aliquam non turpis. Duis dictum magna felis, convallis euismod purus facilisis et. Praesent magna libero, finibus eleifend nunc vel, ornare auctor nulla. Ut sem sem, dapibus et neque id, hendrerit pharetra magna. Aliquam mi turpis, placerat eu condimentum sed, volutpat sit amet nisi. Aenean vitae diam non nisi dignissim tincidunt. Ut erat lorem, semper at lacus quis, maximus iaculis augue. Vivamus ac tellus vitae nulla ullamcorper blandit at posuere ante. Suspendisse cursus dolor in elit vestibulum, et porttitor orci cursus. Nulla sed lacinia mi, non venenatis turpis. Aliquam faucibus lectus nec nulla vestibulum, quis congue quam scelerisque. Nulla laoreet mattis dui. Duis at faucibus urna. Fusce sollicitudin, ipsum et eleifend accumsan, nisl turpis luctus sem, tempor euismod dui diam at tortor. Nullam eros quam, dictum eget dictum nec, gravida sed libero. keempat',
+            },
+          ],
+
+          next() {
+            const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
+
+            if (this.current >= this.cards.length - visibleCards) {
+              this.current = 0;
+            } else {
+              this.current++;
+            }
+          },
+
+          prev() {
+            const visibleCards = window.innerWidth >= 1024 ? 3 : 2;
+
+            if (this.current <= 0) {
+              this.current = this.cards.length - visibleCards;
+            } else {
+              this.current--;
+            }
+          },
+
+          chageView() {
+            if (isOpen) {
+            }
+          },
+        };
+      }
+    </script>
 
     <!-- AOS JS -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
